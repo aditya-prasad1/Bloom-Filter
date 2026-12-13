@@ -1,12 +1,6 @@
-Future Changes : 
-1) Implementation in Go
-2) Concurrency support  
-3) Add Counting Bloom Filter
-4) Implement a minimalist frontend showing application of bloom filter 
-
 # Bloom Filter & Spell Checker
 
-A C++ implementation of a Bloom Filter and Counting Bloom Filter, applied to build a dictionary-backed spell checker.
+A Go implementation of a Bloom Filter and Counting Bloom Filter with concurrent access, a spell-checker CLI, and a minimal browser demo. The original C++ implementations remain under `src/` and `tests/`.
 
 ## What is a Bloom Filter?
 
@@ -72,11 +66,7 @@ This gives effectively independent hash functions with just two hash computation
 The spell checker loads a dictionary into a Bloom Filter and checks each word in an input file or sentence against it.
 
 ```bash
-# compile
-g++ -std=c++17 -O2 src/spell_checker.cpp -o spell_checker
-
-# run
-./spell_checker dictionary.txt input.txt
+go run ./cmd/spellcheck dictionary.txt input.txt
 ```
 
 **Example output:**
@@ -94,27 +84,54 @@ Note: false positives possible at ~1% rate
 
 The dictionary file should have one word per line. A sample `dictionary.txt` with 10,000 common English words is included.
 
-## Running Tests and Spell Checker
+## Browser Demo
+
+Run the local web app with the standard Bloom Filter:
+
+```bash
+go run ./cmd/web
+```
+
+Open `http://127.0.0.1:8080`. The demo keeps a separate in-memory list of added values for display; the filter itself stores only bits or counters. Values disappear when the server stops. To use the Counting Bloom Filter, which also enables removal:
+
+```bash
+go run ./cmd/web -filter counting -expected 1000 -fpr 0.01
+```
+
+The server binds to loopback by default. Its JSON API provides `GET /api/stats` and `POST /api/insert`, `/api/check`, and `/api/remove` (removal is available only for the counting filter).
+
+## Testing
+
+Run the Go tests and race detector:
+
+```bash
+go test ./...
+go test -race ./...
+```
+
+Run the original C++ tests if desired:
 
 ```bash
 g++ -std=c++17 -O2 tests/test_bloom.cpp -o tests
 ./tests
 ```
 
-```bash
-g++ -std=c++17 -O2 src/spell_checker.cpp -o spell_checker
-./spell_checker dictionary.txt input.txt
-```
-
 ## Project Structure
 
 ```
 bloom-filter/
+├── cmd/
+│   ├── spellcheck/               # Go spell-checker CLI
+│   └── web/                      # Go browser-demo server
+├── internal/
+│   ├── bloom/                    # Concurrent Bloom and Counting Bloom Filters
+│   ├── spellcheck/               # Dictionary loading and checking
+│   └── web/                      # HTTP API and embedded browser assets
 ├── src/
-│   ├── bloom_filter.cpp          # Bloom Filter
-│   ├── counting_bloom_filter.cpp # Counting Bloom Filter (supports deletion)
-│   └── spell_checker.cpp         # Spell checker built on top of BloomFilter
+│   ├── bloom_filter.cpp          # Original C++ Bloom Filter
+│   ├── counting_bloom_filter.cpp # Original C++ Counting Bloom Filter
+│   └── spell_checker.cpp         # Original C++ spell checker
 ├── tests/
-│   └── test_bloom.cpp            # Unit tests
+│   └── test_bloom.cpp            # Original C++ tests
 └── dictionary.txt                # 10,000 common English words
 ```

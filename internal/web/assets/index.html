@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bloom Filter Demo</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Probabilistic data structure</p>
+        <h1>Bloom Filter demo</h1>
+        <p>Insert a value, then check whether it may be in the set. A negative is definitive; a positive may be a false positive.</p>
+      </header>
+
+      <section class="card" aria-labelledby="try-title">
+        <h2 id="try-title">Try it</h2>
+        <form id="value-form">
+          <label for="value">Value</label>
+          <input id="value" name="value" type="text" autocomplete="off" required>
+          <div class="actions">
+            <button type="submit" value="insert">Insert</button>
+            <button type="submit" value="check" class="secondary">Check</button>
+            <button type="submit" value="remove" id="remove-button" class="secondary" hidden>Remove</button>
+          </div>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite">Enter a value to begin.</p>
+      </section>
+
+      <section class="card" aria-labelledby="stats-title">
+        <h2 id="stats-title">Filter stats</h2>
+        <dl class="stats">
+          <div><dt>Type</dt><dd id="filter-kind">—</dd></div>
+          <div><dt>Inserted values</dt><dd id="inserted-count">—</dd></div>
+          <div><dt>Filter positions</dt><dd id="position-count">—</dd></div>
+          <div><dt>Hash functions</dt><dd id="hash-count">—</dd></div>
+          <div><dt>Estimated false-positive rate</dt><dd id="estimated-fpr">—</dd></div>
+        </dl>
+      </section>
+      <section class="card" aria-labelledby="elements-title">
+        <h2 id="elements-title">Added elements <span id="unique-value-count">0</span></h2>
+        <p class="list-note">This demo keeps a separate in-memory list for display; the filter itself stores only bits or counters.</p>
+        <ul id="element-list" class="value-list" aria-live="polite">
+          <li class="empty">No values added yet.</li>
+        </ul>
+      </section>
+      <footer>Demo values disappear when the server stops.</footer>
+    </main>
+  </body>
+</html>

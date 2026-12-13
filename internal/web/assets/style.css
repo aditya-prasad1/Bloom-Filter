@@ -1,0 +1,178 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17212b;
+  background: #f2f5f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.page {
+  width: min(100% - 2rem, 720px);
+  margin: 3rem auto;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #315d78;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.intro > p:last-child {
+  max-width: 60ch;
+  color: #536271;
+  line-height: 1.6;
+}
+
+.card {
+  margin: 1rem 0;
+  padding: clamp(1.2rem, 4vw, 1.8rem);
+  border: 1px solid #dce3e9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 33 43 / 5%);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #aebbc6;
+  border-radius: 7px;
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #94c9f2;
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #174c73;
+  border-radius: 7px;
+  color: #fff;
+  background: #174c73;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: #174c73;
+  background: #fff;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: #315d78;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.stats div {
+  padding: 0.8rem;
+  border-radius: 7px;
+  background: #f2f5f8;
+}
+
+.list-note {
+  color: #536271;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.value-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 7px;
+  background: #f2f5f8;
+  overflow-wrap: anywhere;
+}
+
+.value-list li.empty,
+.value-count {
+  color: #667684;
+}
+
+dt {
+  color: #536271;
+  font-size: 0.85rem;
+}
+
+dd {
+  margin: 0.3rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 1.5rem;
+  color: #667684;
+  font-size: 0.85rem;
+}

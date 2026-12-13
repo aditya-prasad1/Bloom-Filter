@@ -3,6 +3,7 @@ package bloom
 import (
 	"fmt"
 	"math"
+	"sync"
 )
 
 const (
@@ -10,7 +11,9 @@ const (
 	fnvPrime64  = uint64(1099511628211)
 )
 
+// Filter is safe for concurrent use.
 type Filter struct {
+	mu        sync.RWMutex
 	m         int
 	k         int
 	nInserted uint64
@@ -62,6 +65,9 @@ func (f *Filter) Insert(value string) {
 	h1 := fnv1a64(value, fnvOffset64)
 	h2 := fnv1a64(value, h1)
 
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
 	for i := 0; i < f.k; i++ {
 		index := hashIndex(h1, h2, i, f.m)
 		f.bits[index/64] |= uint64(1) << uint(index%64)
@@ -73,6 +79,9 @@ func (f *Filter) Contains(value string) bool {
 	h1 := fnv1a64(value, fnvOffset64)
 	h2 := fnv1a64(value, h1)
 
+	f.mu.RLock()
+	defer f.mu.RUnlock()
+
 	for i := 0; i < f.k; i++ {
 		index := hashIndex(h1, h2, i, f.m)
 		if f.bits[index/64]&(uint64(1)<<uint(index%64)) == 0 {
@@ -83,6 +92,9 @@ func (f *Filter) Contains(value string) bool {
 }
 
 func (f *Filter) EstimatedFPR() float64 {
+	f.mu.RLock()
+	defer f.mu.RUnlock()
+
 	return math.Pow(1-math.Exp(-float64(f.k)*float64(f.nInserted)/float64(f.m)), float64(f.k))
 }
 
@@ -95,6 +107,9 @@ func (f *Filter) HashFunctions() int {
 }
 
 func (f *Filter) InsertedCount() uint64 {
+	f.mu.RLock()
+	defer f.mu.RUnlock()
+
 	return f.nInserted
 }
 

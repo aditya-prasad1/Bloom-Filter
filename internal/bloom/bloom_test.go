@@ -3,6 +3,7 @@ package bloom
 import (
 	"fmt"
 	"math"
+	"sync"
 	"testing"
 )
 
@@ -84,6 +85,48 @@ func TestHashIndexIsWithinFilter(t *testing.T) {
 	for i := 0; i < 100; i++ {
 		if got := hashIndex(uint64(i), uint64(i*17), i, 73); got < 0 || got >= 73 {
 			t.Fatalf("hashIndex() = %d, want value in [0, 73)", got)
+		}
+	}
+}
+
+func TestFilterConcurrentAccess(t *testing.T) {
+	const (
+		workers          = 8
+		insertsPerWorker = 500
+	)
+	filter, err := New(workers*insertsPerWorker, 0.01)
+	if err != nil {
+		t.Fatalf("New() error = %v", err)
+	}
+
+	var wg sync.WaitGroup
+	for worker := 0; worker < workers; worker++ {
+		wg.Add(1)
+		go func(worker int) {
+			defer wg.Done()
+			for i := 0; i < insertsPerWorker; i++ {
+				value := fmt.Sprintf("worker-%d-item-%d", worker, i)
+				filter.Insert(value)
+				if !filter.Contains(value) {
+					t.Errorf("Contains(%q) = false after insertion", value)
+				}
+				_ = filter.EstimatedFPR()
+				_ = filter.InsertedCount()
+			}
+		}(worker)
+	}
+	wg.Wait()
+
+	wantCount := uint64(workers * insertsPerWorker)
+	if got := filter.InsertedCount(); got != wantCount {
+		t.Errorf("InsertedCount() = %d, want %d", got, wantCount)
+	}
+	for worker := 0; worker < workers; worker++ {
+		for i := 0; i < insertsPerWorker; i++ {
+			value := fmt.Sprintf("worker-%d-item-%d", worker, i)
+			if !filter.Contains(value) {
+				t.Errorf("Contains(%q) = false after all insertions", value)
+			}
 		}
 	}
 }

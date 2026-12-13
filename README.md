@@ -1,6 +1,8 @@
 Future Changes : 
 1) Implementation in Go
 2) Concurrency support  
+3) Add Counting Bloom Filter
+4) Implement a minimalist frontend showing application of bloom filter 
 
 # Bloom Filter & Spell Checker
 

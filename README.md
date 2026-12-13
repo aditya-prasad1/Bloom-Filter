@@ -100,6 +100,10 @@ go run ./cmd/web -filter counting -expected 1000 -fpr 0.01
 
 The server binds to loopback by default. Its JSON API provides `GET /api/stats` and `POST /api/insert`, `/api/check`, and `/api/remove` (removal is available only for the counting filter).
 
+## Filter Architecture
+
+See [docs/design.md](docs/design.md) for block diagrams of filter sizing, hashing, storage, operations, and concurrency.
+
 ## Testing
 
 Run the Go tests and race detector:
